@@ -52,7 +52,7 @@
 <BigCta
   heading="Ready to Get in the Water?"
   text="From cave systems to wrecks and open water, choose your diving days and let Base One handle the logistics."
-  label="Request Availability"
+  label="Check Availability"
   href="/plan"
 />
 

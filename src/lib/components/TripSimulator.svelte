@@ -1,5 +1,5 @@
 <script>
-  import { DIVE_TYPES, CYLINDERS, FILL_GASES, GEAR_ITEMS, PRICING, cylindersForDiveType, fillPrice } from '$lib/data/simulator.js';
+  import { DIVE_TYPES, CYLINDERS, FILL_GASES, GEAR_ITEMS, PRICING, cylindersForDiveType, fillPrice, gasesForCylinder } from '$lib/data/simulator.js';
   import { fly } from 'svelte/transition';
   import SimProgress from './SimProgress.svelte';
   import SimSummary  from './SimSummary.svelte';
@@ -9,7 +9,7 @@
   let step = 0;
 
   // ── State ──────────────────────────────────────────────
-  let divingDays = 3;
+  let divingDays = 5;
   let diveType   = '';
 
   let cylinderRentals = {};   // { cylId: qty }
@@ -172,7 +172,7 @@
           <div class="sim-fill-section">
             <p class="sim-fill-section-label">{cyl.label}</p>
             <div class="sim-fills-grid">
-              {#each FILL_GASES as gas}
+              {#each gasesForCylinder(cyl) as gas}
                 <div class="sim-fill-row" class:active={fills[cyl.id]?.[gas.id] > 0}>
                   <span class="sim-fill-label">{gas.label}</span>
                   <div class="sim-counter small">

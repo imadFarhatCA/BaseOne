@@ -8,15 +8,16 @@ export const DIVE_TYPES = [
 ];
 
 // volumeL = water capacity in litres (used to calculate fill cost)
+// gases (optional) = fill gas ids offered for this cylinder; omitted = all gases
 // pricePerRental = € per rental unit
 export const CYLINDERS = [
   { id: 'doubles_2x12',    label: 'Doubles 2×12',         groups: ['doubles'],            pricePerRental: 20, volumeL: 24  },
   { id: 'single_12_steel', label: 'Single 12L Steel',     groups: ['single','sidemount'], pricePerRental: 10, volumeL: 12  },
   { id: 'single_12_alu',   label: 'Single 11L Aluminum',  groups: ['single','sidemount'], pricePerRental: 10, volumeL: 12  },
-  { id: 'ccr_3l_o2',       label: 'CCR 3L Oxygen',        groups: ['ccr'],                pricePerRental: 10, volumeL: 3   },
-  { id: 'ccr_3l_dil',      label: 'CCR 3L Diluent',       groups: ['ccr'],                pricePerRental: 10, volumeL: 3   },
-  { id: 'ccr_2x7l',        label: 'CCR 2×7L (Lola D7)',   groups: ['ccr'],                pricePerRental: 20, volumeL: 14  },
-  { id: 'ccr_2x3l',        label: 'CCR 2×3L (Lola D3)',   groups: ['ccr'],                pricePerRental: 20, volumeL: 6   },
+  { id: 'ccr_3l_o2',       label: 'CCR 3L Oxygen',        groups: ['ccr'],                pricePerRental: 10, volumeL: 3,  gases: ['o2'] },
+  { id: 'ccr_3l_dil',      label: 'CCR 3L Diluent',       groups: ['ccr'],                pricePerRental: 10, volumeL: 3,  gases: ['ean32', 'air'] },
+  { id: 'ccr_2x7l',        label: 'CCR 2×7L (Lola D7)',   groups: ['ccr'],                pricePerRental: 20, volumeL: 14, gases: ['ean32', 'air'] },
+  { id: 'ccr_2x3l',        label: 'CCR 2×3L (Lola D3)',   groups: ['ccr'],                pricePerRental: 20, volumeL: 6,  gases: ['ean32', 'air'] },
   { id: 'stage_s80',       label: 'Stage S80',            groups: ['all'],                pricePerRental: 10, volumeL: 11  },
   { id: 'stage_s40',       label: 'Stage S40',            groups: ['all'],                pricePerRental: 10, volumeL: 6   },
 ];
@@ -58,4 +59,9 @@ export function fillPrice(cylId, gasId) {
 export function cylindersForDiveType(diveType) {
   if (!diveType) return [];
   return CYLINDERS.filter(c => c.groups.includes(diveType) || c.groups.includes('all'));
+}
+
+// Fill gases offered for one cylinder
+export function gasesForCylinder(cyl) {
+  return cyl.gases ? FILL_GASES.filter(g => cyl.gases.includes(g.id)) : FILL_GASES;
 }

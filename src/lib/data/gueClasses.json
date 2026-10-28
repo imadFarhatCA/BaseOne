@@ -1,21 +1,12 @@
 [
  {
-  "course": "GUE Cave Diver 2",
-  "date": "October 18, 2026",
-  "instructor": "Zsolt Szilagyi",
+  "course": "GUE Basic Fundamentals",
+  "date": "November 2, 2026",
+  "instructor": "Marco Colman",
   "org": "GUE",
-  "level": "Cave",
-  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=36043",
-  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
- },
- {
-  "course": "GUE Cave Diver 1",
-  "date": "October 27, 2026",
-  "instructor": "Ricardo Constantino",
-  "org": "GUE",
-  "level": "Cave",
-  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37416",
-  "details": "Taught in Cala Gonone, Italy by Ricardo Constantino. Book directly on GUE.com."
+  "level": "Fundamentals",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37639",
+  "details": "Taught in Cala Gonone , Nuoro, Italy by Marco Colman. Book directly on GUE.com."
  },
  {
   "course": "GUE Cave Diver 2",
@@ -123,6 +114,15 @@
   "org": "GUE",
   "level": "Fundamentals",
   "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=36507",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Dorota Czerny. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE Basic Fundamentals",
+  "date": "May 29, 2027",
+  "instructor": "Dorota Czerny",
+  "org": "GUE",
+  "level": "Fundamentals",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37673",
   "details": "Taught in Cala Gonone, Nuoro, Italy by Dorota Czerny. Book directly on GUE.com."
  },
  {
