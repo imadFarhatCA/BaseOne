@@ -1,10 +1,10 @@
 // Privacy Policy content, taken as published at https://www.baseone.it/privacy-policy/ (updated 04/07/2025).
-// Legal text is kept in the original Italian wording. Edit the text here only.
+// Italian is the original wording; the English text below is a courtesy translation. Edit the text here only.
 // Each block: { type: 'p' | 'li', html } - html may contain <strong> and <a>.
 
 export const privacyPolicy = {
   title: 'Privacy Policy',
-  updated: '04/07/2025',
+  updated: '22/12/2026',
   sections: [
     {
       heading: 'Informativa sulla Privacy',
@@ -34,7 +34,7 @@ export const privacyPolicy = {
         { type: 'li', html: 'Rispondere a richieste tramite moduli di contatto.' },
         { type: 'li', html: 'Inviare comunicazioni promozionali e/o informative (solo previo consenso).' },
         { type: 'li', html: 'Adempiere ad obblighi normativi, fiscali e contabili.' },
-        { type: 'li', html: 'Effettuare analisi statistiche anonime per migliorare il sito e l’esperienza utente.' }
+        { type: 'li', html: 'Effettuare analisi statistiche aggregate e senza cookie per migliorare il sito e l’esperienza utente.' }
       ]
     },
     {
@@ -80,25 +80,59 @@ export const privacyPolicy = {
       ]
     },
     {
-      heading: 'Cookie Policy',
+      heading: 'Cookie e servizi di terze parti',
       blocks: [
-        { type: 'p', html: '<strong>Cosa sono i cookie?</strong>' },
-        { type: 'p', html: 'I cookie sono piccoli file di testo inviati da un sito al dispositivo dell’utente per migliorare l’esperienza di navigazione.' },
-        { type: 'p', html: '<strong>Tipologie di cookie utilizzati su questo sito:</strong>' },
-        { type: 'li', html: '<strong>Cookie tecnici</strong>: indispensabili per il funzionamento del sito.' },
-        { type: 'li', html: '<strong>Cookie di analisi</strong>: raccolgono dati aggregati per fini statistici.' },
-        { type: 'li', html: '<strong>Cookie di profilazione/marketing</strong> (se presenti): per offrire contenuti pubblicitari personalizzati.' },
-        { type: 'p', html: '<strong>Gestione dei cookie</strong>' },
-        { type: 'p', html: 'Al primo accesso, puoi accettare o rifiutare i cookie non essenziali tramite un apposito banner. Puoi anche modificare le preferenze in qualsiasi momento dal banner o tramite le impostazioni del browser.' },
-        { type: 'p', html: 'Per ulteriori dettagli: <a href="https://www.aboutcookies.org/" target="_blank" rel="noopener noreferrer">www.aboutcookies.org</a>' }
+        { type: 'p', html: '<strong>Cookie.</strong> Questo sito non utilizza cookie di profilazione o di marketing e non imposta cookie di analisi. Non è quindi richiesto alcun banner per il consenso.' },
+        { type: 'p', html: '<strong>Statistiche.</strong> Possiamo utilizzare Cloudflare Web Analytics, uno strumento senza cookie che misura in forma aggregata le visite (pagine viste, paese, tipo di dispositivo) senza identificare i singoli utenti.' },
+        { type: 'p', html: '<strong>Hosting e sicurezza.</strong> Il sito è erogato tramite Cloudflare, Inc., che tratta i dati tecnici di connessione (es. indirizzo IP) per fornire il servizio e proteggerlo da abusi. I caratteri tipografici sono ospitati sul nostro server.' },
+        { type: 'p', html: '<strong>Moduli di richiesta.</strong> I dati inseriti nei moduli di contatto vengono inviati via email a Base One tramite il fornitore Resend e utilizzati solo per rispondere alla richiesta.' },
+        { type: 'p', html: '<strong>Servizi attivati solo da te.</strong> Se clicchi sui link WhatsApp, Instagram, Facebook o avvii un modello 3D (Sketchfab), il relativo servizio tratterà i tuoi dati secondo la propria informativa. Il modulo di manleva viene compilato e trasformato in PDF direttamente nel tuo browser e non viene inviato ai nostri server.' },
+        { type: 'p', html: 'Per ulteriori informazioni sui cookie: <a href="https://www.aboutcookies.org/" target="_blank" rel="noopener noreferrer">www.aboutcookies.org</a>' }
       ]
     },
     {
       heading: 'Modifiche alla presente informativa',
       blocks: [
         { type: 'p', html: 'La presente Privacy Policy può essere soggetta ad aggiornamenti. Si consiglia di consultarla periodicamente.' },
-        { type: 'p', html: '<strong>Data ultimo aggiornamento:</strong> 04/07/2025' }
+        { type: 'p', html: '<strong>Data ultimo aggiornamento:</strong> 22/12/2026' }
       ]
     }
+  ]
+};
+
+export const privacyPolicyEn = {
+  title: 'Privacy Policy',
+  updated: '22/12/2026',
+  sections: [
+    { heading: 'Privacy Policy and Cookies', level: 2, blocks: [
+      { type: 'p', html: 'English courtesy translation. In case of discrepancy, the Italian text below prevails.' } ] },
+    { heading: '1. Data controller', blocks: [
+      { type: 'p', html: 'Under art. 13 of Regulation (EU) 2016/679 (GDPR), personal data provided through this website is processed by:' },
+      { type: 'p', html: '<strong>Andrea Marassich</strong><br><strong>BASE UNO S.R.L.</strong><br>VAT: IT05053300264<br>Tax code: 05053300264<br>Via Giuseppe e Luigi Olivi, 2/E<br>31100 Treviso (TV), Italy<br>Contact: <a href="mailto:info@baseone.it">info@baseone.it</a>' } ] },
+    { heading: '2. Data we collect', blocks: [
+      { type: 'li', html: '<strong>Data you provide</strong> through the enquiry form or by email/WhatsApp (name, email, phone, dates, message) and, if you use it, the liability release form.' },
+      { type: 'li', html: '<strong>Technical data</strong> (IP address, browser type, time of visit, pages viewed) processed by our hosting provider for delivery and security, and in aggregate by cookie-free statistics.' } ] },
+    { heading: '3. Purposes and legal basis', blocks: [
+      { type: 'li', html: 'Replying to your enquiries and preparing quotations (pre-contractual steps, art. 6(1)(b) GDPR).' },
+      { type: 'li', html: 'Performing a contract and meeting legal, tax and accounting obligations (art. 6(1)(b) and (c)).' },
+      { type: 'li', html: 'Aggregate statistics to improve the site and keep it secure (legitimate interest, art. 6(1)(f)).' },
+      { type: 'li', html: 'Promotional communications, only with your consent (art. 6(1)(a)).' } ] },
+    { heading: '4. Cookies, analytics and third parties', blocks: [
+      { type: 'p', html: '<strong>Cookies.</strong> This site does not set profiling or marketing cookies and does not set analytics cookies, so no consent banner is needed.' },
+      { type: 'p', html: '<strong>Statistics.</strong> We may use Cloudflare Web Analytics, a cookie-free tool that measures visits in aggregate (pages viewed, country, device type) without identifying individual visitors.' },
+      { type: 'p', html: '<strong>Hosting and security.</strong> The site is delivered through Cloudflare, Inc., which processes technical connection data (such as IP address) to provide the service and protect it from abuse. Fonts are hosted on our own server.' },
+      { type: 'p', html: '<strong>Enquiry forms.</strong> What you type into our forms is emailed to Base One through the provider Resend and used only to answer your request.' },
+      { type: 'p', html: '<strong>Services you choose to open.</strong> If you click WhatsApp, Instagram or Facebook links, or start a 3D model (Sketchfab), that service handles your data under its own policy. The liability release form is completed and turned into a PDF in your own browser; it is not sent to our servers.' } ] },
+    { heading: '5. Recipients', blocks: [
+      { type: 'p', html: 'Data may be shared with technical service providers (hosting, email delivery), professional advisers (accountants, lawyers) and public authorities where required by law. Some providers are based outside the EU (e.g. in the United States) and rely on adequacy decisions or standard contractual clauses.' } ] },
+    { heading: '6. Retention', blocks: [
+      { type: 'li', html: 'Contract and accounting data: <strong>10 years</strong> (tax and legal purposes).' },
+      { type: 'li', html: 'Enquiries that do not lead to a contract: up to <strong>24 months</strong>.' },
+      { type: 'li', html: 'Marketing data: until you withdraw consent, and no longer than <strong>24 months</strong>.' } ] },
+    { heading: '7. Your rights', blocks: [
+      { type: 'p', html: 'You may exercise the rights in articles 15-22 GDPR at any time: access, rectification, erasure, restriction, objection, portability and withdrawal of consent.' },
+      { type: 'p', html: 'To exercise them write to <a href="mailto:info@baseone.it">info@baseone.it</a>. You may also complain to the Italian data protection authority: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>.' } ] },
+    { heading: 'Changes to this policy', blocks: [
+      { type: 'p', html: '<strong>Last updated:</strong> 22/12/2026' } ] }
   ]
 };

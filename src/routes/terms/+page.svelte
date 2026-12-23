@@ -4,6 +4,7 @@
 
 <svelte:head>
   <title>Terms & Conditions - Base One</title>
+  <meta name="description" content="Booking, cancellation and liability terms for Base One Sardinia.">
   <meta name="robots" content="noindex">
 </svelte:head>
 

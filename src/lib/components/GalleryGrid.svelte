@@ -34,7 +34,7 @@
     <button class="ggrid-x" on:click={close} aria-label="Close">×</button>
     <button class="ggrid-arrow ggrid-prev" on:click={prev} aria-label="Previous">‹</button>
     <figure class="ggrid-figure" on:click|stopPropagation>
-      <img src={images[active].src} alt={images[active].alt} />
+      <img loading="lazy" decoding="async" src={images[active].src} alt={images[active].alt} />
       {#if images[active].caption}<figcaption>{images[active].caption}</figcaption>{/if}
     </figure>
     <button class="ggrid-arrow ggrid-next" on:click={next} aria-label="Next">›</button>

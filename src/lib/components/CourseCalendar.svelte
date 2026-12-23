@@ -7,12 +7,20 @@
   let email = '';
   let sent = false;
 
-  function openCourse(c) { selected = c; email = ''; sent = false; }
+  function openCourse(c) { selected = c; email = ""; sent = false; failed = false; }
   function close() { selected = null; }
-  function submit(e) {
+  let failed = false;
+  let sending = false;
+  async function submit(e) {
     e.preventDefault();
-    // TODO: wire to backend / email. For now just acknowledge.
-    sent = true;
+    sending = true; failed = false;
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, course: `${selected.course} (${selected.date})` }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error();
+      sent = true;
+    } catch { failed = true; }
+    finally { sending = false; }
   }
 </script>
 
@@ -58,8 +66,9 @@
           <label for="course-email">Leave your email and we'll contact you about this course:</label>
           <div class="course-form-row">
             <input id="course-email" type="email" required placeholder="you@email.com" bind:value={email} />
-            <button type="submit" class="btn btn-teal">Contact Me</button>
+            <button type="submit" class="btn btn-teal" disabled={sending}>{sending ? 'Sending…' : 'Contact Me'}</button>
           </div>
+          {#if failed}<p class="course-note">Sorry, that did not go through. Please email <a href="mailto:info@baseone.it">info@baseone.it</a> or use WhatsApp.</p>{/if}
         </form>
       {/if}
     </div>

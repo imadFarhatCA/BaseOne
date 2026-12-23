@@ -7,7 +7,7 @@
     "dev": "vite dev --port 5220",
     "gue:sync": "node scripts/fetch-gue-classes.mjs",
     "prebuild": "node scripts/fetch-gue-classes.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {

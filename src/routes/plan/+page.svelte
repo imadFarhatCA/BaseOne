@@ -4,6 +4,23 @@
   import Faq from '$lib/components/Faq.svelte';
 
   let showForm = false;
+  let status = '';
+  let sending = false;
+
+  async function sendInquiry(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    sending = true; status = '';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'failed');
+      status = 'ok'; form.reset();
+    } catch {
+      status = 'error';
+    } finally { sending = false; }
+  }
 
   const faqs = [
     { q: 'What certification and experience do I need?', a: 'The required certification depends on the planned activity. Cave, technical, wreck, CCR, and DPV dives are organised according to certification, recent experience, team capability, and current conditions. Certification alone does not automatically determine site suitability.' },
@@ -73,7 +90,8 @@
     </div>
 
     {#if showForm}
-    <form id="contactForm" class="contact-form">
+    <form id="contactForm" class="contact-form" on:submit={sendInquiry}>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
       <div class="form-grid">
         <div class="form-field">
           <label for="firstName">First Name</label>
@@ -113,10 +131,13 @@
           <textarea id="message" name="message" placeholder="What can we help you with?" required></textarea>
         </div>
         <div class="form-field full">
-          <button type="submit" class="btn btn-teal btn-large" style="width:100%;" id="submitBtn">Send Inquiry</button>
+          <button type="submit" class="btn btn-teal btn-large" style="width:100%;" id="submitBtn" disabled={sending}>{sending ? 'Sending…' : 'Send Inquiry'}</button>
         </div>
       </div>
-      <div id="formStatus" style="text-align:center; margin-top:1rem; font-size:0.95rem;"></div>
+      <div id="formStatus" role="status" style="text-align:center; margin-top:1rem; font-size:0.95rem;">
+        {#if status === 'ok'}Thank you - your inquiry has been sent. We will reply by email soon.{/if}
+        {#if status === 'error'}Sorry, we could not send your inquiry. Please message us on <a href="https://wa.me/393403430380" target="_blank" rel="noopener">WhatsApp</a> or email <a href="mailto:info@baseone.it">info@baseone.it</a>.{/if}
+      </div>
     </form>
     {/if}
 

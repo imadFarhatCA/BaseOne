@@ -72,13 +72,13 @@
 <!-- ── 3-image horizontal strip ──────────────────────────────── -->
 <div class="photo-strip">
   <div class="photo-strip-item scale-reveal">
-    <img src="/images-calaGonone/strip-1.jpg" alt="Hiker on white limestone above the Gulf of Orosei" />
+    <img loading="lazy" decoding="async" src="/images-calaGonone/strip-1.jpg" alt="Hiker on white limestone above the Gulf of Orosei" />
   </div>
   <div class="photo-strip-item scale-reveal delay-1">
-    <img src="/images-calaGonone/f3dda76f07224a461a758a530aa28a1f4071b32c1fb03778877ffd985092251b.webp" alt="Brilliant blue sea along the Sardinian coastline" />
+    <img loading="lazy" decoding="async" src="/images-calaGonone/f3dda76f07224a461a758a530aa28a1f4071b32c1fb03778877ffd985092251b.webp" alt="Brilliant blue sea along the Sardinian coastline" />
   </div>
   <div class="photo-strip-item scale-reveal delay-2">
-    <img src="/images-calaGonone/strip-3.jpg" alt="View over the coast and sea at Cala Gonone from the hills" />
+    <img loading="lazy" decoding="async" src="/images-calaGonone/strip-3.jpg" alt="View over the coast and sea at Cala Gonone from the hills" />
   </div>
   <div class="photo-strip-item scale-reveal">
     <img src="/images-calaGonone/strip-4.jpg" alt="Two people standing in a sea cave opening onto the Gulf of Orosei" loading="lazy" />

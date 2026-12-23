@@ -76,7 +76,7 @@
   });
 </script>
 
-<svelte:head><title>Base One</title>
+<svelte:head><title>Base One | Cave Diving &amp; Technical Training in Sardinia</title>
   <meta property="og:title" content="Base One | Cave Diving &amp; Technical Training in Sardinia">
   <meta property="og:description" content="A technical dive center in Cala Gonone, Sardinia. Cave diving, GUE training, DPV operations, and exploration - built for serious divers.">
   <meta name="description" content="A technical dive center in Cala Gonone, Sardinia. Cave diving, GUE training, DPV operations, and exploration - built for serious divers.">
