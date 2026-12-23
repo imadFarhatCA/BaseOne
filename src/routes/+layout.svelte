@@ -5,6 +5,7 @@
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
+  import { langOf, switchPath } from '$lib/i18n.js';
 
   const SITE = 'https://www.baseone.it';
   // Cookieless analytics: paste the Cloudflare Web Analytics token here when the account exists.
@@ -23,7 +24,12 @@
     address: { '@type': 'PostalAddress', streetAddress: 'Viale Colombo 15', addressLocality: 'Cala Gonone (Dorgali)', postalCode: '08022', addressRegion: 'NU', addressCountry: 'IT' },
     sameAs: ['https://www.facebook.com/Base1Sardinia', 'https://www.instagram.com/base1_sardinia']
   }).replace(/</g, '\\u003c');
-  const canonical = $derived(SITE + (page.url.pathname === '/' ? '/' : page.url.pathname.replace(/\/$/, '')));
+  const norm = (p) => (p === '/' || p === '' ? '/' : p.replace(/\/$/, ''));
+  const lang = $derived(langOf(page.url.pathname));
+  const canonical = $derived(SITE + norm(page.url.pathname));
+  const altUrl = $derived(SITE + norm(switchPath(page.url.pathname)));
+  const enUrl = $derived(lang === 'en' ? canonical : altUrl);
+  const itUrl = $derived(lang === 'it' ? canonical : altUrl);
 
   const sel = '.reveal,.reveal-left,.reveal-right,.reveal-up,.scale-reveal,.blur-reveal,.schedule-table tbody tr';
 
@@ -69,6 +75,10 @@
   <meta property="og:site_name" content="Base One">
   <meta property="og:type" content="website">
   <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="en" href={enUrl}>
+  <link rel="alternate" hreflang="it" href={itUrl}>
+  <link rel="alternate" hreflang="x-default" href={enUrl}>
+  <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content="https://www.baseone.it/images/og-image.jpg">
   <meta property="og:image:width" content="1200">

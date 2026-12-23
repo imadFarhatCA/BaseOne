@@ -1,4 +1,7 @@
 <script>
+  import { page } from '$app/stores';
+  import { langOf, href as h } from '$lib/i18n.js';
+  $: lang = langOf($page.url.pathname);
   // Reusable photo exhibition with click-to-enlarge lightbox.
   // images: [{ src, alt, caption? }]
   export let images = [];
@@ -31,13 +34,13 @@
 
 {#if active > -1}
   <div class="ggrid-lightbox" on:click={close} role="dialog" aria-modal="true">
-    <button class="ggrid-x" on:click={close} aria-label="Close">×</button>
-    <button class="ggrid-arrow ggrid-prev" on:click={prev} aria-label="Previous">‹</button>
+    <button class="ggrid-x" on:click={close} aria-label={lang === 'it' ? 'Chiudi' : 'Close'}>×</button>
+    <button class="ggrid-arrow ggrid-prev" on:click={prev} aria-label={lang === 'it' ? 'Precedente' : 'Previous'}>‹</button>
     <figure class="ggrid-figure" on:click|stopPropagation>
       <img loading="lazy" decoding="async" src={images[active].src} alt={images[active].alt} />
       {#if images[active].caption}<figcaption>{images[active].caption}</figcaption>{/if}
     </figure>
-    <button class="ggrid-arrow ggrid-next" on:click={next} aria-label="Next">›</button>
+    <button class="ggrid-arrow ggrid-next" on:click={next} aria-label={lang === 'it' ? 'Successivo' : 'Next'}>›</button>
   </div>
 {/if}
 

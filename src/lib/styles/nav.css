@@ -217,3 +217,8 @@
   }
   .overlay-contact a:hover { color: rgba(255,255,255,.75); }
 }
+
+/* Language switch */
+.nav-links .nav-lang { display: inline-flex; align-items: center; justify-content: center; min-width: 2.6rem; height: 2.1rem; line-height: 1; white-space: nowrap; font-size: .72rem; font-weight: 700; letter-spacing: .08em; padding: 0 .7rem; border: 1px solid currentColor; border-radius: 999px; opacity: .8; }
+.nav-links .nav-lang:hover { opacity: 1; }
+.overlay-lang { display: inline-block; margin-top: .5rem; font-size: 1rem; opacity: .75; }

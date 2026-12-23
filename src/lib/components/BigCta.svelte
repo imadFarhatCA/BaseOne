@@ -1,19 +1,25 @@
 <script>
+  import { page } from '$app/stores';
+  import { langOf, href as h } from '$lib/i18n.js';
+  $: lang = langOf($page.url.pathname);
   // Prominent full-width call-to-action band (e.g. "Book Now").
-  export let heading = 'Ready to Dive?';
+  export let heading = undefined;
   export let text = '';
-  export let label = 'Book Now';
-  export let href = '/plan';          // destination TBD - change later
+  export let label = undefined;
+  export let href = undefined;          // destination TBD - change later
   export let target = '_self';
+  $: hd = heading === undefined ? (lang === 'it' ? 'Pronto a immergerti?' : 'Ready to Dive?') : heading;
+  $: lb = label === undefined ? (lang === 'it' ? 'Prenota ora' : 'Book Now') : label;
+  $: hr = href === undefined ? h(lang, '/plan') : href;
 </script>
 
 <section class="bigcta scale-reveal">
   <div class="bigcta-inner">
     <div class="bigcta-text">
-      <h2>{heading}</h2>
+      <h2>{hd}</h2>
       {#if text}<p>{text}</p>{/if}
     </div>
-    <a class="bigcta-btn" {href} {target} rel={target === '_blank' ? 'noopener' : undefined}>{label}</a>
+    <a class="bigcta-btn" href={hr} {target} rel={target === '_blank' ? 'noopener' : undefined}>{lb}</a>
   </div>
 </section>
 

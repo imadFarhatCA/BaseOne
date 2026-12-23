@@ -1,9 +1,13 @@
 <script>
+  import { page } from '$app/stores';
+  import { langOf, href as h } from '$lib/i18n.js';
+  $: lang = langOf($page.url.pathname);
   import { tick } from 'svelte';
   // Contained, rounded video with a custom play button. Plays with sound and controls.
   export let src;
   export let poster = '';
-  export let label = 'Watch the trailer';
+  export let label = undefined;
+  $: lbl = label === undefined ? (lang === 'it' ? 'Guarda il trailer' : 'Watch the trailer') : label;
   let video;
   let started = false;
 
@@ -20,9 +24,9 @@
       <source {src} type="video/mp4" />
     </video>
     {#if !started}
-      <button class="fv-play" type="button" on:click={start} aria-label={label}>
+      <button class="fv-play" type="button" on:click={start} aria-label={lbl}>
         <span class="fv-icon" aria-hidden="true">▶</span>
-        <span class="fv-label">{label}</span>
+        <span class="fv-label">{lbl}</span>
       </button>
     {/if}
   </div>

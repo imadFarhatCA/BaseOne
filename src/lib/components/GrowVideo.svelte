@@ -1,10 +1,14 @@
 <script>
+  import { page } from '$app/stores';
+  import { langOf, href as h } from '$lib/i18n.js';
+  $: lang = langOf($page.url.pathname);
   import { tick } from 'svelte';
   import { scrollProgress } from '$lib/actions/scrollProgress.js';
   // Cinematic video that grows from a small rounded card to full width as it scrolls into view.
   export let src;
   export let poster = '';
-  export let label = 'Watch the trailer';
+  export let label = undefined;
+  $: lbl = label === undefined ? (lang === 'it' ? 'Guarda il trailer' : 'Watch the trailer') : label;
   let video;
   let started = false;
 
@@ -21,9 +25,9 @@
       <source {src} type="video/mp4" />
     </video>
     {#if !started}
-      <button class="gv-play" type="button" on:click={start} aria-label={label}>
+      <button class="gv-play" type="button" on:click={start} aria-label={lbl}>
         <span class="gv-icon" aria-hidden="true">▶</span>
-        <span class="gv-label">{label}</span>
+        <span class="gv-label">{lbl}</span>
       </button>
     {/if}
   </div>

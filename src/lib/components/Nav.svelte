@@ -1,16 +1,19 @@
 <script>
   import { page } from '$app/stores';
+  import { langOf, href as h, switchPath, UI } from '$lib/i18n.js';
+  $: lang = langOf($page.url.pathname);
+  $: T = UI[lang].nav;
+  $: other = switchPath($page.url.pathname);
   let open = false;
   let scrolled = false;
 
   // Home removed from nav - reachable via the logo. Dropped items kept here, commented, for later cleanup.
-  const links = [
-    { href: '/diving',      label: 'Diving' },
-    { href: '/training',    label: 'Training' },
-    { href: '/about',       label: 'Facility' },
-    { href: '/cala-gonone', label: 'Cala Gonone' },
-    { href: '/exploration', label: 'Exploration' },
-    // { href: '/',         label: 'Home' },   // hidden - logo links home
+  $: links = [
+    { href: h(lang, '/diving'),      label: T.diving },
+    { href: h(lang, '/training'),    label: T.training },
+    { href: h(lang, '/about'),       label: T.facility },
+    { href: h(lang, '/cala-gonone'), label: T.area },
+    { href: h(lang, '/exploration'), label: T.exploration },
   ];
 
   function closeMenu() { open = false; }
@@ -21,24 +24,25 @@
 
 <nav class="nav" class:scrolled id="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo"><img src="/images/logo.png" alt="Base One" /></a>
+    <a href={h(lang, '/')} class="nav-logo"><img src="/images/logo.png" alt="Base One" /></a>
 
     <ul class="nav-links">
       {#each links as l}
         <li>
-          <a href={l.href} class:active={$page.url.pathname === l.href}>{l.label}</a>
+          <a href={l.href} class:active={$page.url.pathname === l.href} aria-current={$page.url.pathname === l.href ? 'page' : undefined}>{l.label}</a>
         </li>
       {/each}
       <li>
-        <a href="/plan" class="nav-cta" class:active={$page.url.pathname === '/plan'}>Plan your Trip</a>
+        <a href={h(lang, '/plan')} class="nav-cta" class:active={$page.url.pathname === h(lang, '/plan')}>{T.plan}</a>
       </li>
+      <li><a href={other} class="nav-lang" hreflang={lang === 'it' ? 'en' : 'it'} lang={lang === 'it' ? 'en' : 'it'} title={T.switchTitle} data-sveltekit-reload>{T.switchShort}</a></li>
     </ul>
 
   </div>
 </nav>
 
 <!-- Hamburger outside nav so z-index is independent of nav stacking context -->
-<button class="hamburger" class:open aria-label="Menu" on:click={toggleMenu}>
+<button class="hamburger" class:open aria-label={T.menu} on:click={toggleMenu}>
   <span></span>
   <span></span>
   <span></span>
@@ -53,8 +57,9 @@
       </li>
     {/each}
     <li>
-      <a href="/plan" class="overlay-cta" on:click={closeMenu}>Plan your Trip</a>
+      <a href={h(lang, '/plan')} class="overlay-cta" on:click={closeMenu}>{T.plan}</a>
     </li>
+    <li><a href={other} class="overlay-lang" hreflang={lang === 'it' ? 'en' : 'it'} data-sveltekit-reload>{T.switchLabel}</a></li>
   </ul>
 
   <div class="overlay-footer">
@@ -72,7 +77,7 @@
     <div class="overlay-contact">
       <a href="tel:+393403430380">+39 340 343 0380</a>
       <a href="mailto:info@baseone.it">info@baseone.it</a>
-      <span>Viale Colombo 15, Cala Gonone, Sardinia</span>
+      <span>{lang === 'it' ? 'Viale Colombo 15, Cala Gonone, Sardegna' : 'Viale Colombo 15, Cala Gonone, Sardinia'}</span>
     </div>
   </div>
 </div>

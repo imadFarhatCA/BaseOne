@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.baseone.it/</loc></url>
-  <url><loc>https://www.baseone.it/about</loc></url>
-  <url><loc>https://www.baseone.it/cala-gonone</loc></url>
-  <url><loc>https://www.baseone.it/diving</loc></url>
-  <url><loc>https://www.baseone.it/exploration</loc></url>
-  <url><loc>https://www.baseone.it/plan</loc></url>
-  <url><loc>https://www.baseone.it/training</loc></url>
-  <url><loc>https://www.baseone.it/privacy-policy</loc></url>
-  <url><loc>https://www.baseone.it/terms</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.baseone.it/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/"/></url>
+  <url><loc>https://www.baseone.it/it</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/"/></url>
+  <url><loc>https://www.baseone.it/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/about"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/about"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/about"/></url>
+  <url><loc>https://www.baseone.it/it/about</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/about"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/about"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/about"/></url>
+  <url><loc>https://www.baseone.it/cala-gonone</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/cala-gonone"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/cala-gonone"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/cala-gonone"/></url>
+  <url><loc>https://www.baseone.it/it/cala-gonone</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/cala-gonone"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/cala-gonone"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/cala-gonone"/></url>
+  <url><loc>https://www.baseone.it/diving</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/diving"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/diving"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/diving"/></url>
+  <url><loc>https://www.baseone.it/it/diving</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/diving"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/diving"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/diving"/></url>
+  <url><loc>https://www.baseone.it/exploration</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/exploration"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/exploration"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/exploration"/></url>
+  <url><loc>https://www.baseone.it/it/exploration</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/exploration"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/exploration"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/exploration"/></url>
+  <url><loc>https://www.baseone.it/plan</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/plan"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/plan"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/plan"/></url>
+  <url><loc>https://www.baseone.it/it/plan</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/plan"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/plan"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/plan"/></url>
+  <url><loc>https://www.baseone.it/training</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/training"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/training"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/training"/></url>
+  <url><loc>https://www.baseone.it/it/training</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.baseone.it/training"/><xhtml:link rel="alternate" hreflang="it" href="https://www.baseone.it/it/training"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.baseone.it/training"/></url>
 </urlset>

@@ -1,4 +1,7 @@
 <script>
+  import { page } from '$app/stores';
+  import { langOf, href as h } from '$lib/i18n.js';
+  $: lang = langOf($page.url.pathname);
   // Title + intro text over a video player. Pass a `src` later (mp4) or a `poster`.
   export let eyebrow = '';
   export let heading = '';
@@ -27,7 +30,7 @@
       <!-- Placeholder until the real video is provided -->
       <div class="videosec-placeholder" style="background-image:url('{poster}')">
         <span class="videosec-play" aria-hidden="true">▶</span>
-        <p>Video coming soon</p>
+        <p>{lang === 'it' ? 'Video in arrivo' : 'Video coming soon'}</p>
       </div>
     {/if}
   </div>

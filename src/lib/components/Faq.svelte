@@ -1,6 +1,9 @@
 <script>
   // items: [{ q, a, href?, linkLabel? }]
+  import { page } from '$app/stores';
+  import { langOf } from '$lib/i18n.js';
   export let items = [];
+  $: it = langOf($page.url.pathname) === 'it';
   let openIdx = 0;
   const toggle = (i) => openIdx = openIdx === i ? -1 : i;
 </script>
@@ -13,7 +16,7 @@
         <span class="faq-icon" aria-hidden="true">{openIdx === i ? '–' : '+'}</span>
       </button>
       {#if openIdx === i}
-        <div class="faq-a"><p>{item.a}</p>{#if item.href}<p class="faq-link-row"><a href={item.href} class="faq-link">{item.linkLabel || 'Learn more'} →</a></p>{/if}</div>
+        <div class="faq-a"><p>{item.a}</p>{#if item.href}<p class="faq-link-row"><a href={item.href} class="faq-link">{item.linkLabel || (it ? 'Scopri di più' : 'Learn more')} →</a></p>{/if}</div>
       {/if}
     </div>
   {/each}

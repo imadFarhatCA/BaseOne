@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import { inviewPlay } from '$lib/actions/inviewPlay.js';
   import ModelViewer from './ModelViewer.svelte';
+  import { page } from '$app/stores';
+  import { langOf } from '$lib/i18n.js';
 
   export let images = [];
   export let alt = '';
@@ -11,6 +13,7 @@
   export let atEnd = false;
 
   let slider;
+  $: it = langOf($page.url.pathname) === 'it';
 
   onMount(() => { updateBounds(); });
 
@@ -33,8 +36,8 @@
 <div class="image-carousel" class:dark={theme === 'dark'} class:all-video={images.length > 0 && images.every((i) => i.video)} class:has-model={images.some((i) => i.model)}>
   {#if showArrows && !hideNav}
     <div class="image-carousel-nav">
-      <button class="gallery-arrow" type="button" on:click={() => scroll(-1)} aria-label="Previous" disabled={atStart}>←</button>
-      <button class="gallery-arrow" type="button" on:click={() => scroll(1)} aria-label="Next" disabled={atEnd}>→</button>
+      <button class="gallery-arrow" type="button" on:click={() => scroll(-1)} aria-label={it ? 'Precedente' : 'Previous'} disabled={atStart}>←</button>
+      <button class="gallery-arrow" type="button" on:click={() => scroll(1)} aria-label={it ? 'Successivo' : 'Next'} disabled={atEnd}>→</button>
     </div>
   {/if}
   <div class="gallery-slider-wrap">
@@ -46,7 +49,7 @@
           {:else if img.video}
             <video src={img.video} poster={img.poster} muted loop playsinline preload="metadata" aria-label={img.alt} use:inviewPlay></video>
           {:else}
-          <img src={typeof img === 'string' ? img : img.src} alt={typeof img === 'string' ? `${alt} - photo ${i + 1}` : img.alt} style={img.position ? `object-position:${img.position}` : undefined} loading="lazy" />
+          <img src={typeof img === 'string' ? img : img.src} alt={typeof img === 'string' ? `${alt} - ${it ? 'foto' : 'photo'} ${i + 1}` : img.alt} style={img.position ? `object-position:${img.position}` : undefined} loading="lazy" />
           {/if}
           {#if img.credit && !img.model}<span class="gallery-credit">© {img.credit}</span>{/if}
         </div>

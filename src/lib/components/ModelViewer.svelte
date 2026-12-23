@@ -1,32 +1,36 @@
 <script>
+  import { page } from '$app/stores';
+  import { langOf } from '$lib/i18n.js';
   // 3D model card: a still preview that loads the Sketchfab viewer only after a click.
   export let uid;
   export let poster = '';
-  export let title = '3D model';
+  export let title = null;
   export let credit = '';
   export let url = `https://sketchfab.com/models/${uid}`;
   let active = false;
+  $: it = langOf($page.url.pathname) === 'it';
+  $: titleText = title ?? (it ? 'Modello 3D' : '3D model');
 </script>
 
 <div class="model">
   {#if active}
     <iframe
-      {title}
+      title={titleText}
       src="https://sketchfab.com/models/{uid}/embed?autostart=1&dnt=1&ui_theme=dark"
       allow="autoplay; fullscreen; xr-spatial-tracking"
       allowfullscreen
     ></iframe>
   {:else}
-    <button class="model-start" type="button" on:click={() => (active = true)} aria-label="Explore {title} in 3D">
+    <button class="model-start" type="button" on:click={() => (active = true)} aria-label={it ? `Esplora ${titleText} in 3D` : `Explore ${titleText} in 3D`}>
       <img src={poster} alt="" loading="lazy" />
       <span class="model-cta">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></svg>
-        Explore in 3D
+        {it ? 'Esplora in 3D' : 'Explore in 3D'}
       </span>
-      <span class="model-hint">Photogrammetry model - drag to rotate</span>
+      <span class="model-hint">{it ? 'Modello fotogrammetrico - trascina per ruotare' : 'Photogrammetry model - drag to rotate'}</span>
     </button>
     {#if credit}
-      <a class="model-credit" href={url} target="_blank" rel="noopener noreferrer">3D model by {credit} · Sketchfab</a>
+      <a class="model-credit" href={url} target="_blank" rel="noopener noreferrer">{it ? 'Modello 3D di' : '3D model by'} {credit} · Sketchfab</a>
     {/if}
   {/if}
 </div>
