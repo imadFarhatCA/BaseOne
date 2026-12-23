@@ -3,7 +3,19 @@
   import CtaBlock from '$lib/components/CtaBlock.svelte';
   import CourseCalendar from '$lib/components/CourseCalendar.svelte';
   import GalleryGrid from '$lib/components/GalleryGrid.svelte';
-  import { courses } from '$lib/data/courses.js';
+  import { onMount } from 'svelte';
+  import { courses as snapshotCourses, mergeCourses } from '$lib/data/courses.js';
+
+  // Build-time snapshot first, then replaced by the live GUE schedule (Cala Gonone / Nuoro only).
+  let courses = snapshotCourses;
+  onMount(async () => {
+    try {
+      const r = await fetch('/api/gue-classes');
+      if (!r.ok) return;
+      const { classes } = await r.json();
+      if (Array.isArray(classes) && classes.length) courses = mergeCourses(classes);
+    } catch {}
+  });
 
   const trainingShots = [
     { src: '/images-training/P1010113.jpg', alt: 'Base One training' },
