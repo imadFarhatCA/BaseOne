@@ -4,7 +4,7 @@ export default {
   kit: {
     adapter: adapter({ fallback: '404.html' }),
     prerender: {
-      origin: 'https://baseone-ec0.pages.dev'
+      origin: 'https://www.baseone.it'
     }
   }
 };

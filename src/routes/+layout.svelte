@@ -4,6 +4,10 @@
   import '../app.css';
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
+  import { page } from '$app/state';
+
+  const SITE = 'https://www.baseone.it';
+  const canonical = $derived(SITE + (page.url.pathname === '/' ? '/' : page.url.pathname.replace(/\/$/, '')));
 
   const sel = '.reveal,.reveal-left,.reveal-right,.reveal-up,.scale-reveal,.blur-reveal,.schedule-table tbody tr';
 
@@ -49,11 +53,13 @@
   <meta name="robots" content="index, follow">
   <meta property="og:site_name" content="Base One">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://baseone-ec0.pages.dev/images/og-image.jpg">
+  <link rel="canonical" href={canonical}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content="https://www.baseone.it/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://baseone-ec0.pages.dev/images/og-image.jpg">
+  <meta name="twitter:image" content="https://www.baseone.it/images/og-image.jpg">
 </svelte:head>
 
 <Nav />

@@ -1,21 +1,12 @@
 [
  {
-  "course": "GUE Basic Fundamentals",
-  "date": "November 2, 2026",
-  "instructor": "Marco Colman",
-  "org": "GUE",
-  "level": "Fundamentals",
-  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37639",
-  "details": "Taught in Cala Gonone , Nuoro, Italy by Marco Colman. Book directly on GUE.com."
- },
- {
-  "course": "GUE Cave Diver 2",
-  "date": "November 3, 2026",
-  "instructor": "Zsolt Szilagyi",
+  "course": "GUE Cave Diver 1",
+  "date": "March 20, 2027",
+  "instructor": "Sven Nelles",
   "org": "GUE",
   "level": "Cave",
-  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37038",
-  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37754",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Sven Nelles. Book directly on GUE.com."
  },
  {
   "course": "GUE DPV Cave",
@@ -54,6 +45,15 @@
   "details": "Taught in Cala Gonone, Nuoro, Italy by Peter Gaertner. Book directly on GUE.com."
  },
  {
+  "course": "GUE Technical Fundamentals",
+  "date": "April 28, 2027",
+  "instructor": "Dorota Czerny",
+  "org": "GUE",
+  "level": "Fundamentals",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37767",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Dorota Czerny. Book directly on GUE.com."
+ },
+ {
   "course": "GUE Cave Diver 1",
   "date": "May 2, 2027",
   "instructor": "Sven Nelles",
@@ -70,6 +70,15 @@
   "level": "Cave",
   "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=36430",
   "details": "Taught in Cala Gonone, Nuoro, Italy by Sven Nelles. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE Cave Diver 1",
+  "date": "May 15, 2027",
+  "instructor": "Jon Kieren",
+  "org": "GUE",
+  "level": "Cave",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=38018",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Jon Kieren. Book directly on GUE.com."
  },
  {
   "course": "GUE Cave Diver 1",
@@ -126,6 +135,15 @@
   "details": "Taught in Cala Gonone, Nuoro, Italy by Dorota Czerny. Book directly on GUE.com."
  },
  {
+  "course": "GUE CCR Cave",
+  "date": "June 14, 2027",
+  "instructor": "JP Bresser",
+  "org": "GUE",
+  "level": "CCR",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37857",
+  "details": "Taught in Cala Gonone, Italy by JP Bresser. Book directly on GUE.com."
+ },
+ {
   "course": "GUE Technical Diver 1",
   "date": "July 11, 2027",
   "instructor": "Dorota Czerny",
@@ -133,6 +151,78 @@
   "level": "Tech",
   "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37558",
   "details": "Taught in Cala Gonone, Nuoro, Italy by Dorota Czerny. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE DPV Cave",
+  "date": "July 26, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "DPV",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37956",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE Cave Sidemount",
+  "date": "July 26, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "Cave",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37957",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE Cave Diver 2",
+  "date": "July 26, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "Cave",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37958",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE CCR Fundamentals: JJ-CCR",
+  "date": "July 26, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "CCR",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37959",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE DPV Cave",
+  "date": "August 9, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "DPV",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37960",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE Cave Sidemount",
+  "date": "August 9, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "Cave",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37961",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE Cave Diver 2",
+  "date": "August 9, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "Cave",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37962",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
+ },
+ {
+  "course": "GUE CCR Fundamentals: JJ-CCR",
+  "date": "August 9, 2027",
+  "instructor": "Zsolt Szilagyi",
+  "org": "GUE",
+  "level": "CCR",
+  "gueUrl": "https://www.gue.com/gue-class-schedule/class-details?cid=37963",
+  "details": "Taught in Cala Gonone, Nuoro, Italy by Zsolt Szilagyi. Book directly on GUE.com."
  },
  {
   "course": "GUE Cave Diver 1",
