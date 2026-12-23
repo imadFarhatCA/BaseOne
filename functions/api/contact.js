@@ -24,7 +24,18 @@ export async function onRequestPost({ request, env }) {
   };
   if (!f.Course && !f.Message) return json({ ok: false, error: 'empty' }, 400);
 
-  if (!env.RESEND_API_KEY) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!env.RESEND_API_KEY) {
+    // Temporary keyless delivery via FormSubmit (first ever submission sends an activation email to the recipient).
+    const to = (env.LEADS_TO || 'info@baseone.it').split(',')[0].trim();
+    const fs = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json', origin: 'https://www.baseone.it', referer: 'https://www.baseone.it/plan' },
+      body: JSON.stringify({ ...f, _subject: `${f.Type}${f.Course ? ': ' + f.Course : ''}${f.Name ? ' - ' + f.Name : ''}`, _replyto: email, _template: 'table', _captcha: 'false' })
+    });
+    const r = await fs.json().catch(() => ({}));
+    if (!fs.ok || String(r.success) !== 'true') return json({ ok: false, error: 'send_failed' }, 502);
+    return json({ ok: true });
+  }
 
   const rows = Object.entries(f).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join('');
   const res = await fetch('https://api.resend.com/emails', {
