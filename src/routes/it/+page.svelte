@@ -35,8 +35,8 @@
     { q: 'Come si arriva?', a: 'Vola a Olbia o a Cagliari, oppure prendi un traghetto dalla penisola, poi prosegui in auto fino a Cala Gonone. Possiamo organizzare i trasferimenti.', href: '/it/cala-gonone', linkLabel: 'Scopri come arrivare a Cala Gonone' },
   ];
 
-  // Torch (cursor/tilt spotlight) effect on the hero - set to true to bring it back
-  const TORCH_ENABLED = true;
+  // Torch (cursor/tilt spotlight) effect on the hero - set to true to bring it back (currently off)
+  const TORCH_ENABLED = false;
   let mx = 50, my = 50;
   let showGyroBtn = false;
   let gyroActive = false;

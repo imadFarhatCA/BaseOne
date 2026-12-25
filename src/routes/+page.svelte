@@ -35,8 +35,8 @@
     { q: 'How do I get here?', a: 'Fly into Olbia or Cagliari, or take a ferry from the Italian mainland, then continue to Cala Gonone by road. We can arrange transfers.', href: '/cala-gonone', linkLabel: 'See how to get to Cala Gonone' },
   ];
 
-  // Torch (cursor/tilt spotlight) effect on the hero - set to true to bring it back
-  const TORCH_ENABLED = true;
+  // Torch (cursor/tilt spotlight) effect on the hero - set to true to bring it back (currently off)
+  const TORCH_ENABLED = false;
   let mx = 50, my = 50;
   let showGyroBtn = false;
   let gyroActive = false;
